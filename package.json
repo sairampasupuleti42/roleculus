@@ -1,0 +1,15 @@
+{
+  "name": "roleculus",
+  "private": true,
+  "version": "0.1.0",
+  "description": "roleculus — an eye into every JD. Scrape job postings with Playwright and analyze fit with a local LLM (Ollama).",
+  "scripts": {
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "install:all": "npm --prefix server install && npm --prefix client install",
+    "start:all": "concurrently -n server,client -c blue,green \"npm:dev:server\" \"npm:dev:client\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

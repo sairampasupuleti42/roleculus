@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f172a" />
+
+    <!-- Primary SEO -->
+    <title>roleculus · An eye into every JD — Local-LLM Resume × Job Description Analyzer</title>
+    <meta
+      name="description"
+      content="roleculus is a privacy-first, local-LLM job match analyzer. Paste any LinkedIn, Indeed, or Naukri posting and get an instant resume↔JD match score, matched & missing skills, and tailored recommendations — powered by Ollama on your own machine."
+    />
+    <meta
+      name="keywords"
+      content="resume analyzer, job description analyzer, JD match score, ATS resume checker, AI resume matcher, local LLM, Ollama, llama3.2, career copilot, job match AI, resume vs JD, AI recruiter, open-source resume tool"
+    />
+    <meta name="author" content="roleculus" />
+    <meta name="application-name" content="roleculus" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="googlebot" content="index, follow" />
+    <link rel="canonical" href="https://roleculus.app/" />
+
+    <!-- Open Graph / Facebook / LinkedIn -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Roleculus" />
+    <meta property="og:title" content="Roleculus — An eye into every JD" />
+    <meta
+      property="og:description"
+      content="Local-LLM resume × job description analyzer. Privacy-first AI: nothing leaves your laptop."
+    />
+    <meta property="og:url" content="https://roleculus.app/" />
+    <meta property="og:image" content="https://roleculus.app/og-image.png" />
+    <meta property="og:image:alt" content="roleculus — an eye into every JD" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="roleculus — An eye into every JD" />
+    <meta
+      name="twitter:description"
+      content="Privacy-first AI resume ↔ job description analyzer, powered by local Ollama."
+    />
+    <meta name="twitter:image" content="https://roleculus.app/og-image.png" />
+    <meta name="twitter:image:alt" content="roleculus — an eye into every JD" />
+
+    <!-- Favicons / PWA -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Performance hints -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Roboto+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured data (schema.org) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Roleculus",
+        "alternateName": "Roleculus — An eye into every JD",
+        "applicationCategory": "BusinessApplication",
+        "applicationSubCategory": "Career & Recruiting",
+        "operatingSystem": "Web, Windows, macOS, Linux",
+        "url": "https://roleculus.app/",
+        "description": "Privacy-first local-LLM resume vs. job description analyzer. Scrapes LinkedIn, Indeed, Naukri postings and returns a match score, matched/missing skills, and recommendations using Ollama.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "softwareRequirements": "Node.js 20+, Ollama (local), modern browser",
+        "featureList": [
+          "Scrape LinkedIn, Indeed, Naukri job postings",
+          "Match score (0–100) per role",
+          "Matched & missing skills extraction",
+          "Tailored recommendations",
+          "Runs entirely on local LLM via Ollama",
+          "No data leaves your machine"
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root">
+      <noscript>
+        <h1>Roleculus — An eye into every JD</h1>
+        <p>
+          Roleculus is a local-LLM resume vs. job description analyzer.
+          JavaScript is required to use the application.
+        </p>
+      </noscript>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

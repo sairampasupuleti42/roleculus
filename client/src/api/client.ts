@@ -1,0 +1,65 @@
+// Thin wrapper around fetch() for our Express backend.
+// We call relative `/api/*` URLs — Vite proxies them in dev (see vite.config.ts).
+import type { AnalyzeResponse } from "../types";
+
+export async function analyzeJobs(params: {
+  urls: string[];
+  model?: string;
+}): Promise<AnalyzeResponse> {
+  const r = await fetch("/api/analyze", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(params),
+  });
+  if (!r.ok) {
+    const msg = await r.text().catch(() => "");
+    throw new Error(`Server error ${r.status}: ${msg.slice(0, 200)}`);
+  }
+  return r.json();
+}
+
+export interface HealthInfo {
+  status: string;
+  ollama: "up" | "down";
+  resume: { source?: string; chars?: number; error?: string } | null;
+}
+
+export async function checkHealth(): Promise<HealthInfo> {
+  const r = await fetch("/api/health");
+  if (!r.ok) throw new Error(`Health check failed: ${r.status}`);
+  return r.json();
+}
+
+export async function fetchResume(): Promise<{ source: string; chars: number; text: string }> {
+  const r = await fetch("/api/resume");
+  if (!r.ok) {
+    const msg = await r.text().catch(() => "");
+    throw new Error(`Resume load failed (${r.status}): ${msg.slice(0, 200)}`);
+  }
+  return r.json();
+}
+
+/**
+ * Upload a PDF as the new active resume. Returns the new source filename.
+ */
+export async function uploadResume(file: File): Promise<{ source: string; chars: number }> {
+  const fd = new FormData();
+  fd.append("file", file);
+  const r = await fetch("/api/resume", { method: "POST", body: fd });
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(data.error || `Upload failed (${r.status})`);
+  return data;
+}
+
+export interface OllamaModel {
+  name: string;
+  size: number | null;
+  modified: string | null;
+}
+
+export async function fetchModels(): Promise<OllamaModel[]> {
+  const r = await fetch("/api/models");
+  const data = await r.json().catch(() => ({ models: [] }));
+  // Server returns { models } on success, { error, models: [] } on failure.
+  return Array.isArray(data.models) ? data.models : [];
+}

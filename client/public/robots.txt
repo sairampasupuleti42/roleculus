@@ -1,0 +1,6 @@
+# https://roleculus.web.app/robots.txt
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://roleculus.web.app/sitemap.xml
