@@ -18,7 +18,7 @@ import { humanizeError } from "./utils/errors";
 import { analyzeResume, type ResumeProfile } from "./utils/resumeAnalyzer";
 
 export default function App() {
-  const [urls, setUrls] = useState<string[]>(["https://www.linkedin.com/jobs/view/4369091872"]);
+  const [urls, setUrls] = useState<string[]>([]);
   const [model, setModel] = useState("");
   const [models, setModels] = useState<string[]>([]);
   const [modelsLoading, setModelsLoading] = useState(true);
