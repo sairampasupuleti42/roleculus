@@ -1,6 +1,6 @@
 {
-  "name": "Roleculus — An eye into every JD",
-  "short_name": "Roleculus",
+  "name": "roleculus — An eye into every JD",
+  "short_name": "roleculus",
   "description": "Privacy-first local-LLM resume × job description analyzer powered by Ollama.",
   "start_url": "/",
   "scope": "/",

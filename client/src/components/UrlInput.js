@@ -1,0 +1,7 @@
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+// Right-hand panel: job URLs + model selector + submit button.
+export default function UrlInput({ value, onChange, model, onModelChange, models, modelsLoading, loading, onSubmit, }) {
+    return (_jsxs("div", { className: "panel", children: [_jsx("label", { className: "panel__label", htmlFor: "urls", children: "Job posting URLs (one per line)" }), _jsx("textarea", { id: "urls", className: "panel__textarea", placeholder: "https://www.linkedin.com/jobs/view/...\n" +
+                    "https://www.indeed.com/viewjob?jk=...\n" +
+                    "https://www.naukri.com/job-listings-...", value: value, onChange: (e) => onChange(e.target.value), rows: 9 }), _jsxs("div", { className: "panel__row", children: [_jsx("label", { htmlFor: "model", className: "muted", children: "Model:" }), models.length > 0 ? (_jsx("select", { id: "model", className: "panel__input", value: models.includes(model) ? model : models[0], onChange: (e) => onModelChange(e.target.value), children: models.map((m) => (_jsx("option", { value: m, children: m }, m))) })) : (_jsx("input", { id: "model", className: "panel__input", value: model, onChange: (e) => onModelChange(e.target.value), placeholder: modelsLoading ? "Loading models…" : "No models found — type one" })), _jsx("button", { className: "btn btn--primary", onClick: onSubmit, disabled: loading, children: loading ? "Analyzing…" : "Analyze Jobs" })] })] }));
+}

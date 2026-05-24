@@ -4,3 +4,9 @@ dist/
 *.log
 logs/
 .DS_Store
+
+# Firebase
+.firebase/
+firebase-debug.log
+firebase-debug.*.log
+ui-debug.log

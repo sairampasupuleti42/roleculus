@@ -1,0 +1,35 @@
+# ------------------------------------------------------------------------------
+# Render Blueprint for roleculus
+#
+# Render reads this file when you create a new "Blueprint" from your GitHub
+# repo. It will spin up the service(s) declared below.
+#
+# Docs: https://render.com/docs/blueprint-spec
+# ------------------------------------------------------------------------------
+services:
+  - type: web
+    name: roleculus-server
+    runtime: docker
+    # Build the existing Dockerfile under ./server. Render uploads the whole
+    # repo as build context but we point the Dockerfile to the server folder.
+    rootDir: server
+    dockerfilePath: ./Dockerfile
+    plan: starter        # 512 MB RAM. Playwright + Chromium will be tight on
+                         # free (512 MB, sleeps). Bump to standard if needed.
+    region: oregon       # change to singapore / frankfurt / etc. if closer
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: PORT
+        value: "5174"
+      - key: NODE_ENV
+        value: production
+      # IMPORTANT: Render cannot host Ollama (no GPU on web services, models
+      # are huge). Point this at a publicly reachable Ollama instance — for
+      # example an ngrok/cloudflared tunnel to your laptop, or a hosted
+      # OpenAI-compatible endpoint. Set the real value in the Render dashboard
+      # (Environment tab) rather than committing it here.
+      - key: LLM_URL
+        sync: false
+      - key: LLM_MODEL
+        value: llama3.2:latest

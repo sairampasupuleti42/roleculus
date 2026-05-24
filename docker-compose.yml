@@ -1,0 +1,55 @@
+# ------------------------------------------------------------------------------
+# roleculus — local docker stack
+#
+# Two services:
+#   ollama  : runs the local LLM (llama3.2 by default). Models are cached in a
+#             named volume so they survive container restarts.
+#   server  : the Express + Playwright API. Talks to ollama over the internal
+#             docker network using the hostname `ollama`.
+#
+# The React client is NOT containerised here — run it with `npm --prefix client
+# run dev` (or deploy it to Firebase Hosting). It will hit the server at
+# http://localhost:5174 just like before.
+# ------------------------------------------------------------------------------
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: roleculus-ollama
+    ports:
+      # Expose so you can `curl http://localhost:11434/api/tags` from the host.
+      - "11434:11434"
+    volumes:
+      - ollama-models:/root/.ollama
+    restart: unless-stopped
+    # Uncomment if you have an NVIDIA GPU + nvidia-container-toolkit installed:
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
+
+  server:
+    build:
+      context: ./server
+    container_name: roleculus-server
+    depends_on:
+      - ollama
+    ports:
+      - "5174:5174"
+    environment:
+      # Inside the docker network, the ollama container is reachable by its
+      # service name. This overrides the default http://127.0.0.1:11434.
+      LLM_URL: http://ollama:11434
+      LLM_MODEL: llama3.2:latest
+      PORT: "5174"
+    volumes:
+      # Persist scraped/uploaded resumes & logs on the host so they survive
+      # container rebuilds. Comment out if you don't care.
+      - ./data:/app/data
+      - ./logs:/app/logs
+    restart: unless-stopped
+
+volumes:
+  ollama-models:

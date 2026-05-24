@@ -26,6 +26,14 @@ app.use(cors());
 app.use(express.json({ limit: "2mb" }));
 app.use(requestLogger);
 
+// Minimal liveness ping — no I/O, no dependencies. Returns instantly so a
+// caller (uptime monitor, load balancer, browser) can tell that the Node
+// process is up and serving HTTP. For richer info use /api/health or
+// /api/status.
+app.get("/api/ping", (_req, res) => {
+  res.json({ ok: true, service: "roleculus-server", time: new Date().toISOString() });
+});
+
 // Upload handler: in-memory, PDF only, 5 MB cap.
 const upload = multer({
   storage: multer.memoryStorage(),
@@ -157,6 +165,55 @@ app.get("/api/models-legacy", async (_req, res) => {
     logAction("models_list_failed", { error: e.message });
     res.status(502).json({ error: `Failed to list models: ${e.message}`, models: [] });
   }
+});
+
+// Verbose runtime status — meant for a "diagnostics" panel, not for liveness
+// probes. Use /api/health for that. Reports uptime, env, Ollama reachability,
+// installed-model count, and resume metadata. Never throws — every section is
+// guarded so partial failures still produce useful output.
+const STARTED_AT = Date.now();
+app.get("/api/status", async (_req, res) => {
+  const startedAtIso = new Date(STARTED_AT).toISOString();
+  const uptimeSec = Math.round((Date.now() - STARTED_AT) / 1000);
+
+  // Ollama probe — reachability + installed model count.
+  let llm = { url: LLM_URL, reachable: false, defaultModel: DEFAULT_LLM_MODEL, modelCount: 0 };
+  try {
+    const models = await listModels();
+    llm.reachable = true;
+    llm.modelCount = models.length;
+    llm.hasDefaultModel = models.some((m) => m.name === DEFAULT_LLM_MODEL);
+  } catch (e) {
+    llm.error = e.message;
+  }
+
+  // Resume probe — source + size, or the error that prevented loading.
+  let resume;
+  try {
+    const r = await loadResume();
+    resume = { source: r.source, chars: r.chars, path: RESUME_PATH };
+  } catch (e) {
+    resume = { error: e.message, path: RESUME_PATH };
+  }
+
+  const mem = process.memoryUsage();
+  res.json({
+    status: "ok",
+    startedAt: startedAtIso,
+    uptimeSec,
+    node: process.version,
+    pid: process.pid,
+    platform: `${process.platform}/${process.arch}`,
+    env: process.env.NODE_ENV || "development",
+    memory: {
+      rssMb: +(mem.rss / 1024 / 1024).toFixed(1),
+      heapUsedMb: +(mem.heapUsed / 1024 / 1024).toFixed(1),
+    },
+    llm,
+    resume,
+    logDir: LOG_DIR,
+  });
+  logAction("status_viewed", { uptimeSec, llmReachable: llm.reachable });
 });
 
 /**

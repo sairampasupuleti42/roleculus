@@ -7,9 +7,13 @@
     "dev:server": "npm --prefix server run dev",
     "dev:client": "npm --prefix client run dev",
     "install:all": "npm --prefix server install && npm --prefix client install",
-    "start:all": "concurrently -n server,client -c blue,green \"npm:dev:server\" \"npm:dev:client\""
+    "start:all": "concurrently -n server,client -c blue,green \"npm:dev:server\" \"npm:dev:client\"",
+    "build:client": "npm --prefix client run build",
+    "hosting:emulate": "npm run build:client && firebase emulators:start --only hosting",
+    "deploy": "npm run build:client && firebase deploy --only hosting"
   },
   "devDependencies": {
-    "concurrently": "^8.2.2"
+    "concurrently": "^8.2.2",
+    "firebase-tools": "^15.18.0"
   }
 }
